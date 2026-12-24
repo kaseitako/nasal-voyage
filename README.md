@@ -1,8 +1,10 @@
 # 鼻腔探検 / NASAL VOYAGE
 
+[ブラウザで鼻腔探検を遊ぶ](https://kaseitako.github.io/nasal-voyage/)
+
 ジェットパックを背負った小さな飛行士を操作し、左右の鼻腔と4種類の副鼻腔を探検する3Dゲームです。WebGL 2とDecompressionStreamに対応した最近のブラウザで動きます。
 
-## 起動方法
+## 手元でビルドして遊ぶ
 
 リポジトリをクローンしたら、Node.js 18以上とnpmを使ってプロジェクトのルートでビルドします。
 
@@ -46,3 +48,7 @@ npm run build
 立体モデルと表面マップは `art` に生成済みです。再生成するときだけ、NumPy、SciPy、scikit-image、fast-simplification、Pillow を用意し、`sh scripts/bake.sh` と `python3 scripts/tissue.py` を実行した後に再ビルドします。
 
 Three.js のライセンス文は配布用HTMLの末尾に収録しています。
+
+## GitHub Pages の更新
+
+`main` へのマージまたはプッシュで [GitHub Actions](https://github.com/kaseitako/nasal-voyage/actions/workflows/pages.yml) が自動で実行されます。テストとビルドが成功すると、生成した `dist/index.html` だけを GitHub Pages に公開します。手動で再公開する場合は、同じ画面の「Run workflow」で `main` を選びます。
