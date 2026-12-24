@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#171523">
+  <title>鼻腔探検 | NASAL VOYAGE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2352f4dd' d='M16 1L30 30L16 24L2 30Z'/%3E%3C/svg%3E">
+  <style>/* STYLE */</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <defs>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6.3C9 4.1 5 4 2 4.9V19c3.2-1 7-1 10 1.1 3-2.1 6.8-2.1 10-1.1V4.9c-3-.9-7-.8-10 1.4Zm0 0v13.6M6 9l2.6.3M6 12.5l2.6.3"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+    <symbol id="launch" viewBox="0 0 24 24"><path d="m3 9 18-6-6 18-3.2-8.8L3 9Zm9 3 8-8"/></symbol>
+    <symbol id="scan" viewBox="0 0 32 32"><path d="M4 11V7q0-3 3-3h4m10 0h4q3 0 3 3v4M4 21v4q0 3 3 3h4m10 0h4q3 0 3-3v-4"/><circle cx="16" cy="16" r="6.5"/><circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="m5 14 7-7 7 7M12 7v13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><path d="M2 5l6-2 8 2 6-2v16l-6 2-8-2-6 2zM8 3v16M16 5v16"/></symbol>
+    <symbol id="turn" viewBox="0 0 24 24"><path d="M5 9a8.3 8.3 0 1 1-.4 5M5 3v6h6"/></symbol>
+    <symbol id="nose" viewBox="0 0 64 64">
+      <path d="M30 6c1 10-5.9 20.1-13.6 26.1-3 2.5-6 3.8-5.4 7.4.7 3.4 5.6 4.2 10.1 5.1 3.4.8 5.2 4.3 8 5.6 5.4 2.5 13.5-.2 16.6-5.3 3.5-6 1.3-12.6-4.4-15.3" stroke="white" stroke-width="3.7"/>
+      <path d="M26 43.3c3.3-.4 8.8-5.5 12.1-1.9" stroke="white" stroke-width="3.4"/>
+      <path d="M17.3 26C7 33.5 1 42.1 3.5 47.5c3.6 7.6 19 7.7 35.7-.7 14.3-7.1 23.9-19.3 20.3-25.9-1.7-3-5.3-4.5-10.6-4.7" stroke="#5cffe7" stroke-width="3"/>
+      <path d="M42 4c1.4 7.4 2.5 9.2 9.2 10.4C44.5 16.1 43.4 17 42 24.5c-1.4-7.5-2.9-8.4-9.5-10.1C39.1 13.2 40.6 11.4 42 4ZM51 41c1 4.9 2 5.7 6.1 6.9-4.1.8-5.1 2-6.1 6.7-1-4.7-2-5.9-6.1-6.7C49 46.7 50 45.9 51 41Z" stroke="none" fill="#63ffe9"/>
+    </symbol>
+  </defs>
+</svg>
+<canvas id="scene" aria-label="鼻の中を飛ぶ三人称の3D探検ゲーム"></canvas>
+<div id="interface">
+  <header class="brand">
+    <svg class="icon"><use href="#nose"/></svg>
+    <div><h1>鼻腔探検</h1><small>NASAL VOYAGE</small></div>
+  </header>
+  <div id="compass" aria-hidden="true"><canvas width="680" height="96"></canvas></div>
+  <nav>
+    <button class="glass" id="journal"><svg class="icon"><use href="#book"/></svg><span>探検ノート</span><b id="count">1 <i>/ 10</i></b></button>
+    <button class="glass circle" id="pause" aria-label="一時停止・遊び方" title="一時停止・遊び方（Esc）"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><rect x="5.4" y="4" width="4.3" height="16" rx="1.3"/><rect x="14.3" y="4" width="4.3" height="16" rx="1.3"/></svg></button>
+  </nav>
+  <div id="labels"></div>
+  <div id="sight" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="none" stroke-width="1.5" stroke="white" stroke-dasharray="9.5 7.78" stroke-dashoffset="4.75"/><circle cx="20" cy="20" r="2" fill="white"/></svg>
+  </div>
+  <div id="info" role="status" hidden></div>
+  <button class="glass" id="mini" title="マップを開く（M）" aria-label="現在地と全体マップ">
+    <span class="map-title"><svg class="icon"><use href="#pin"/></svg><strong id="location">右鼻腔</strong><svg class="icon"><use href="#expand"/></svg></span>
+    <span id="sideMap"></span>
+  </button>
+  <div id="keys">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動</span>
+    <span><svg class="icon"><use href="#mouse"/></svg>ドラッグで視点</span>
+    <span><kbd>Space</kbd>上昇</span>
+    <span><kbd>Shift</kbd>下降</span>
+  </div>
+  <div id="touch">
+    <div id="stick"><div></div></div>
+    <button id="rise" class="glass circle" aria-label="上昇"><svg class="icon"><use href="#up"/></svg></button>
+    <button id="fall" class="glass circle" aria-label="下降"><svg class="icon"><use href="#up"/></svg></button>
+  </div>
+  <button id="scanner" aria-label="スキャン（E）">
+    <span class="lens"><svg class="icon"><use href="#scan"/></svg><kbd>E</kbd></span>
+    <strong>スキャン</strong>
+  </button>
+  <button id="inFlight" hidden></button>
+</div>
+<dialog id="panel"></dialog>
+<div id="loading"><svg class="icon"><use href="#nose"/></svg><strong>鼻腔探検</strong><span id="loadText">探検の準備中…</span></div>
+<script>/* SCRIPT */</script>
+</body></html>
